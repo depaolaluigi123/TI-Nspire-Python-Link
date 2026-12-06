@@ -26,6 +26,9 @@ jobs:
         profile: [standard, old_distros, manylinux2014]
     steps:
       - uses: actions/checkout@v7
+        with:
+          # The app version comes from the Git tags (script/macos/bundle_version.py).
+          fetch-depth: 0
 
       # ffmpeg, the AppImage runtime and (manylinux2014 only) the shared
       # CPython and OpenSSL are reused by the build scripts when present.
@@ -53,6 +56,9 @@ jobs:
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v7
+        with:
+          # The app version comes from the Git tags (script/macos/bundle_version.py).
+          fetch-depth: 0
 
       - uses: actions/setup-python@v7
         with:
@@ -91,6 +97,9 @@ jobs:
     runs-on: windows-2025
     steps:
       - uses: actions/checkout@v7
+        with:
+          # The app version comes from the Git tags (script/macos/bundle_version.py).
+          fetch-depth: 0
 
       - uses: actions/setup-python@v7
         id: python

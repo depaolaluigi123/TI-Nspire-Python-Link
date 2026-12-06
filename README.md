@@ -249,7 +249,7 @@ On every system the script also always creates `dist/TI-Nspire-Python-Link-pytho
 
 ### macOS
 
-Build it on a Mac, from a clone of the repository (the version number is taken from the Git commit). Install first:
+Build it on a Mac, from a clone of the repository (the version number is taken from the Git tags, see [Automatic builds and releases](#automatic-builds-and-releases-github-actions)). Install first:
 1. the **Xcode Command Line Tools**: `xcode-select --install`
 2. **Homebrew** ([brew.sh](https://brew.sh)) and then `brew install tcl-tk@8`. The Tcl/Tk 8.6 headers are needed to compile drag and drop for Apple Silicon; if they are installed elsewhere, set the `TK86_INCLUDE` variable to their folder.
 
@@ -302,6 +302,8 @@ git tag v1.0
 git push origin v1.0
 ```
 On GitHub the macOS archive is called `TI-Nspire-Python-Link-macos.zip`, because release files cannot contain spaces.
+
+The app version (in the macOS app's Info.plist and in the `VERSION` file of the Linux and Windows apps) comes from the Git tags, locally and in CI: a build of a tagged commit gets the tag without a leading `v` (tag `v1.0` gives version `1.0`); a build made after a tag gets the `git describe` form, such as `1.0-3-gabc1234` (3 commits after `v1.0`, at commit `abc1234`); while the repository has no tag, the version is `0.0.` followed by the commit.
 
 ---
 

@@ -249,7 +249,7 @@ Su tutti i sistemi lo script crea sempre anche `dist/TI-Nspire-Python-Link-pytho
 
 ### macOS
 
-Va creata su un Mac, da un clone del repository (il numero di versione viene preso dal commit di Git). Installa prima:
+Va creata su un Mac, da un clone del repository (il numero di versione viene preso dai tag di Git, vedi [Build e release automatiche](#build-e-release-automatiche-github-actions)). Installa prima:
 1. gli **Xcode Command Line Tools**: `xcode-select --install`
 2. **Homebrew** ([brew.sh](https://brew.sh)) e poi `brew install tcl-tk@8`. Gli header di Tcl/Tk 8.6 servono per compilare il drag and drop per Apple Silicon; se sono installati altrove, imposta la variabile `TK86_INCLUDE` con la loro cartella.
 
@@ -302,6 +302,8 @@ git tag v1.0
 git push origin v1.0
 ```
 Su GitHub l'archivio per macOS si chiama `TI-Nspire-Python-Link-macos.zip`, perché i file delle release non possono contenere spazi.
+
+La versione dell'app (nell'Info.plist dell'app per macOS e nel file `VERSION` delle app per Linux e Windows) viene presa dai tag di Git, sia in locale sia in CI: la build di un commit con un tag riceve il tag senza la `v` iniziale (il tag `v1.0` dà la versione `1.0`); una build fatta dopo un tag riceve la forma di `git describe`, come `1.0-3-gabc1234` (3 commit dopo `v1.0`, al commit `abc1234`); finché il repository non ha tag, la versione è `0.0.` seguito dal commit.
 
 ---
 
