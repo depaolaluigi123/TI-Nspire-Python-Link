@@ -296,7 +296,7 @@ Poi, dalla cartella principale del progetto e nella stessa shell, esegui `./scri
 
 ### Build e release automatiche (GitHub Actions)
 
-Il workflow `.github/workflows/build.yml` esegue gli stessi script sulle macchine di GitHub a ogni push su `main` e a ogni pull request: le tre varianti Linux (Ubuntu con Docker), l'app per macOS (con il pacchetto Python) e l'app per Windows (MSYS2). I risultati si possono scaricare come artifact di ogni esecuzione. Quando viene pubblicato un tag, il workflow crea anche una release GitHub con il nome del tag (se non esiste ancora) e vi allega tutti i file e un `SHA256SUMS.txt` con i loro checksum:
+Il workflow `.github/workflows/build.yml` esegue gli stessi script sulle macchine di GitHub a ogni push su `main` e a ogni pull request: le tre varianti Linux (Ubuntu con Docker), l'app per macOS (con il pacchetto Python) e l'app per Windows (MSYS2). Esegue anche tutte le suite di test, quelle di dispositivo e GUI con la calcolatrice simulata (vedi [Senza calcolatrice: il simulatore](#senza-calcolatrice-il-simulatore)), una volta come CX CAS e una come CX II CAS; la release viene pubblicata solo se passano. I risultati si possono scaricare come artifact di ogni esecuzione. Quando viene pubblicato un tag, il workflow crea anche una release GitHub con il nome del tag (se non esiste ancora) e vi allega tutti i file e un `SHA256SUMS.txt` con i loro checksum:
 ```bash
 git tag v1.0
 git push origin v1.0
@@ -384,6 +384,19 @@ La suite GUI accetta uno o più testi da cercare e lancia solo i test il cui nom
 python test/test_gui_ops.py Sorting DualMode      # solo i test di ordinamento e modalità doppia
 python test/test_gui_ops.py TestMoveSelected
 ```
+
+### Senza calcolatrice: il simulatore
+
+Le suite di dispositivo e GUI possono girare anche con una calcolatrice simulata, `test/simulator.py`, così funzionano senza calcolatrice (è così che le esegue GitHub Actions). Imposta `TI_NSPIRE_SIMULATOR` con il modello da simulare, `cx` (TI-Nspire CX CAS) o `cx2` (CX II CAS):
+```bash
+TI_NSPIRE_SIMULATOR=cx python test/test_device_ops.py
+TI_NSPIRE_SIMULATOR=cx2 python test/test_gui_ops.py
+```
+Su un computer Linux senza sessione grafica, lancia la suite GUI preceduta da `xvfb-run -a -s "-screen 0 1920x1080x24"`.
+
+Il simulatore prende il posto di libusb, sotto pyusb: il codice dell'applicazione gira senza modifiche, fino ai pacchetti USB. Simula il collegamento USB (pacchetti NavNet con le loro conferme sulla CX, frame NNSE sulla CX II), le informazioni sul dispositivo, gli screenshot, i tasti premuti e gli eventi del puntatore, e un file system che si comporta come quello di una calcolatrice vera (nomi che non distinguono maiuscole e minuscole, solo file `.tns`, al massimo 10 cartelle annidate, copia nativa limitata a 32 KiB, `NspireLogs.zip` che non risponde mai). Lo schermo è un semplice menu la cui riga selezionata segue i tasti freccia.
+
+Il simulatore risponde come il codice si aspetta, quindi trova le regressioni ma non può dimostrare che una calcolatrice vera sia d'accordo: prima di una release esegui le suite anche con una calcolatrice vera. I tre test che fanno clic nell'esplora documenti della calcolatrice vengono saltati con il simulatore; un test che gira solo con il simulatore verifica che tasti ed eventi del puntatore arrivino alla calcolatrice come sono stati inviati. Il livello di collegamento della CX II segue libnspire e non è mai stato confrontato con una CX II vera.
 
 ### Cosa toccano i test
 - Sulla calcolatrice, le suite di dispositivo e GUI creano e usano solo le cartelle `/_devtest`, `/_devtest2`, `/_guitest` e `/_guitest2`, e le eliminano alla fine (anche dopo un errore). A parte questo i test si limitano a leggere dalla calcolatrice (i test del backup completo leggono tutti i suoi file e scrivono l'archivio sul computer, in una cartella temporanea) e a premere tasti di navigazione (Home e frecce): per questo deve essere nella schermata iniziale. Nessun documento né file fuori da quelle cartelle viene modificato

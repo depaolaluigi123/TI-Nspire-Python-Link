@@ -296,7 +296,7 @@ Then, from the root of the project in the same shell, run `./script/build.sh` (o
 
 ### Automatic builds and releases (GitHub Actions)
 
-The workflow `.github/workflows/build.yml` runs the same scripts on GitHub's machines for every push to `main` and every pull request: the three Linux variants (Ubuntu with Docker), the macOS app (with the Python package) and the Windows app (MSYS2). The results can be downloaded as artifacts of each run. When a tag is pushed, the workflow also creates a GitHub release named after the tag (if it does not exist yet) and attaches all the files and a `SHA256SUMS.txt` with their checksums:
+The workflow `.github/workflows/build.yml` runs the same scripts on GitHub's machines for every push to `main` and every pull request: the three Linux variants (Ubuntu with Docker), the macOS app (with the Python package) and the Windows app (MSYS2). It also runs all the test suites, the device and GUI ones against the simulated calculator (see [Without a calculator: the simulator](#without-a-calculator-the-simulator)), once as a CX CAS and once as a CX II CAS; a release is published only if they pass. The results can be downloaded as artifacts of each run. When a tag is pushed, the workflow also creates a GitHub release named after the tag (if it does not exist yet) and attaches all the files and a `SHA256SUMS.txt` with their checksums:
 ```bash
 git tag v1.0
 git push origin v1.0
@@ -384,6 +384,19 @@ The GUI suite accepts one or more name patterns and runs only the tests whose na
 python test/test_gui_ops.py Sorting DualMode      # only the sorting and dual-mode tests
 python test/test_gui_ops.py TestMoveSelected
 ```
+
+### Without a calculator: the simulator
+
+The device and GUI suites can also run against a simulated calculator, `test/simulator.py`, so that they work without a calculator (this is how GitHub Actions runs them). Set `TI_NSPIRE_SIMULATOR` to the model to simulate, `cx` (TI-Nspire CX CAS) or `cx2` (CX II CAS):
+```bash
+TI_NSPIRE_SIMULATOR=cx python test/test_device_ops.py
+TI_NSPIRE_SIMULATOR=cx2 python test/test_gui_ops.py
+```
+On a Linux computer without a graphical session, run the GUI suite with `xvfb-run -a -s "-screen 0 1920x1080x24"` in front.
+
+The simulator takes the place of libusb, under pyusb: the application code runs unchanged, down to the USB packets. It simulates the USB link (NavNet packets with their acknowledgements on the CX, NNSE frames on the CX II), the device information, screenshots, key presses and pointer events, and a calculator file system that behaves as a real one does (names that ignore upper and lower case, only `.tns` files, at most 10 nested folders, native copy limited to 32 KiB, `NspireLogs.zip` that never answers). The screen is a simple menu whose selected row follows the arrow keys.
+
+The simulator answers as the code expects, so it finds regressions but cannot prove that a real calculator agrees: run the suites on a real calculator too before a release. The three tests that click in the calculator's Documents browser are skipped with the simulator; a test that only runs with the simulator checks that key presses and pointer events reach the calculator as sent. The CX II link layer follows libnspire and has never been compared with a real CX II.
 
 ### What the tests touch
 - On the calculator, the device and GUI suites only create and use the `/_devtest`, `/_devtest2`, `/_guitest` and `/_guitest2` folders, and delete them when they finish (also after a failure). Apart from that the tests only read from the calculator (the full-backup tests read all its files and write the archive on the computer, in a temporary folder) and press navigation keys on it (Home and the arrows): this is why it must be on the home screen. No document or file outside those folders is changed

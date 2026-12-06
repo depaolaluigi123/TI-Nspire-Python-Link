@@ -9,6 +9,8 @@ access through root.after().
 
 Run with the calculator connected via USB:
     python test/test_gui_ops.py
+or against the simulated calculator of test/simulator.py ("cx" or "cx2"):
+    TI_NSPIRE_SIMULATOR=cx python test/test_gui_ops.py
 """
 import gc
 import os
@@ -26,6 +28,9 @@ if os.getenv("LINK_DEBUG"):
                         format="%(relativeCreated)8.0f %(message)s")
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+import simulator
+SIMULATOR = simulator.install_from_env()
 
 # Keep the user's real settings untouched: use a throw-away config folder
 CONFIG_DIR = tempfile.mkdtemp(prefix="tinspire-guitest-")
