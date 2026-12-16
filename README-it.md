@@ -1,12 +1,40 @@
-# TI-Nspire Python Link
+<p align="center">
+  <img src="readme-images/icon.png" width="128" height="128" alt="Icona TI-Nspire Python Link">
+</p>
 
-**TI-Nspire Python Link** è un'applicazione desktop gratuita per gestire i file delle calcolatrici grafiche **TI-Nspire** tramite USB. Offre un file manager grafico che consente di esplorare il file system della calcolatrice, trasferire file e cartelle da e verso il computer e consultare le informazioni del dispositivo - il tutto senza software proprietario.
+<h1 align="center">TI-Nspire Python Link</h1>
+
+<p align="center">
+  <b>TI-Nspire Python Link</b> è un'applicazione desktop gratuita per gestire i file delle calcolatrici grafiche <b>TI-Nspire</b> tramite USB. Offre un file manager grafico che consente di esplorare il file system della calcolatrice, trasferire file e cartelle da e verso il computer e consultare le informazioni del dispositivo - il tutto senza software proprietario.
+</p>
 
 Questo progetto è nato perché avevo bisogno di un file manager per TI-Nspire che funzionasse su **Linux**.
 
 Un ulteriore vantaggio dello sviluppo dell'applicazione in **Python** è la possibilità di eseguirla praticamente su qualsiasi sistema operativo (Windows, macOS, Linux e altri) purché siano disponibili Python 3 e le dipendenze richieste.
 
+## Schermate
+
+<div align="center">
+
+[<img src="readme-images/main-window.png" width="720" alt="Finestra principale: file manager a due pannelli, informazioni calcolatrice e controlli screenshot">](readme-images/main-window.png)
+
+*Finestra principale: file manager a due pannelli, informazioni calcolatrice e controlli screenshot.*
+
+[<img src="readme-images/screenshot-live-view.png" width="720" alt="Anteprima screenshot e diretta">](readme-images/screenshot-live-view.png)
+
+*Anteprima screenshot e diretta dello schermo della calcolatrice.*
+
+[<img src="readme-images/remote-control.png" width="720" alt="Finestra di controllo remoto">](readme-images/remote-control.png)
+
+*Controllo remoto: schermo della calcolatrice e tastiera virtuale.*
+
+[<img src="readme-images/options.png" width="720" alt="Opzioni di screenshot e registrazione">](readme-images/options.png)
+
+*Opzioni di screenshot e registrazione.*
+
 ---
+
+</div>
 
 ## Modi per usare l'applicazione
 

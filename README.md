@@ -1,12 +1,40 @@
-# TI-Nspire Python Link
+<p align="center">
+  <img src="readme-images/icon.png" width="128" height="128" alt="TI-Nspire Python Link icon">
+</p>
 
-**TI-Nspire Python Link** is a free desktop application for managing files on **TI-Nspire** graphing calculators over USB. It provides a graphical file manager that lets you browse the calculator's storage, transfer files and folders to and from your computer, and inspect device information.
+<h1 align="center">TI-Nspire Python Link</h1>
+
+<p align="center">
+  <b>TI-Nspire Python Link</b> is a free desktop application for managing files on <b>TI-Nspire</b> graphing calculators over USB. It provides a graphical file manager that lets you browse the calculator's storage, transfer files and folders to and from your computer, and inspect device information.
+</p>
 
 This project was created because I needed a TI-Nspire file manager that runs on **Linux**.
 
 A further advantage of writing the application in **Python** is that it can run on virtually any operating system (Windows, macOS, Linux, and others) as long as Python 3 and the required dependencies are available.
 
+## Screenshots
+
+<div align="center">
+
+[<img src="readme-images/main-window.png" width="720" alt="Main window: dual-pane file manager, calculator info and screenshot controls">](readme-images/main-window.png)
+
+*Main window: dual-pane file manager, calculator info and screenshot controls.*
+
+[<img src="readme-images/screenshot-live-view.png" width="720" alt="Screenshot preview and live view">](readme-images/screenshot-live-view.png)
+
+*Screenshot preview and live view of the calculator screen.*
+
+[<img src="readme-images/remote-control.png" width="720" alt="Remote control window">](readme-images/remote-control.png)
+
+*Remote control: calculator screen and virtual keypad.*
+
+[<img src="readme-images/options.png" width="720" alt="Screenshot and recording options">](readme-images/options.png)
+
+*Screenshot and recording options.*
+
 ---
+
+</div>
 
 ## Ways to run the application
 
