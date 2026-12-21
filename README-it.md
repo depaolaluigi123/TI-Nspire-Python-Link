@@ -42,7 +42,7 @@ Puoi usare TI-Nspire Python Link in quattro modi. Le app già pronte (1, 2 e 3) 
 
 ### 1. Linux: AppImage o archivio
 
-Vengono pubblicate tre build: quella **standard** (`TI-Nspire-Python-Link-linux-x86_64.tar.gz` / `.AppImage`) richiede glibc 2.30 o successiva; quella **old_distros** (`...-old_distros.tar.gz` / `.AppImage`) funziona sulle distribuzioni più vecchie con glibc 2.28 o successiva; quella **manylinux2014** (`...-manylinux2014.tar.gz` / `.AppImage`) arriva fino a glibc 2.17; le release più vecchie supportate sono CentOS/RHEL 7, Debian 8 e Ubuntu 13.04, e qualsiasi distribuzione con glibc 2.17 o successiva funziona. Usa la standard, a meno che il programma non si avvii: in quel caso prova la old_distros e infine la manylinux2014.
+Vengono pubblicate tre build: quella **standard** (`TI-Nspire-Python-Link-linux-x86_64.7z` / `.AppImage`) richiede glibc 2.30 o successiva; quella **old_distros** (`...-old_distros.7z` / `.AppImage`) funziona sulle distribuzioni più vecchie con glibc 2.28 o successiva; quella **manylinux2014** (`...-manylinux2014.7z` / `.AppImage`) arriva fino a glibc 2.17; le release più vecchie supportate sono CentOS/RHEL 7, Debian 8 e Ubuntu 13.04, e qualsiasi distribuzione con glibc 2.17 o successiva funziona. Usa la standard, a meno che il programma non si avvii: in quel caso prova la old_distros e infine la manylinux2014.
 
 - **AppImage** (`TI-Nspire-Python-Link-linux-x86_64.AppImage`, oppure `...-old_distros.AppImage`, oppure `...-manylinux2014.AppImage`): un unico file. Rendilo eseguibile e avvialo:
   ```bash
@@ -50,9 +50,9 @@ Vengono pubblicate tre build: quella **standard** (`TI-Nspire-Python-Link-linux-
   ./TI-Nspire-Python-Link-linux-x86_64.AppImage
   ```
   Richiede FUSE, che le distribuzioni desktop di solito hanno (pacchetto `fuse3`, oppure `libfuse2` sui sistemi più vecchi). Senza FUSE avvialo con `APPIMAGE_EXTRACT_AND_RUN=1 ./TI-Nspire-Python-Link-linux-x86_64.AppImage`.
-- **Archivio** (`TI-Nspire-Python-Link-linux-x86_64.tar.gz`): una cartella con la stessa applicazione. Estraila e avvia il programma al suo interno:
+- **Archivio** (`TI-Nspire-Python-Link-linux-x86_64.7z`): una cartella con la stessa applicazione. Estraila (con 7-Zip; su Debian/Ubuntu `sudo apt install p7zip-full`) e avvia il programma al suo interno:
   ```bash
-  tar xzf TI-Nspire-Python-Link-linux-x86_64.tar.gz
+  7z x TI-Nspire-Python-Link-linux-x86_64.7z
   ./TI-Nspire-Python-Link/TI-Nspire-Python-Link
   ```
   Tieni la cartella intera: il programma ha bisogno della cartella `_internal` accanto a sé. La cartella contiene anche il file della regola udev (vedi [Permessi USB su Linux](#permessi-usb-su-linux)).
@@ -61,7 +61,7 @@ Requisiti: un Linux desktop a 64 bit (x86_64), con glibc 2.30 o successiva per l
 
 ### 2. macOS: app
 
-Scarica `TI-Nspire-Python-Link-macos.zip`, decomprimilo e sposta **TI-Nspire Python Link.app** in Applicazioni. Funziona sui Mac Intel (macOS 10.14 o successivo) e su Apple Silicon (macOS 11 o successivo) e include tutto, anche ffmpeg. Non serve configurare nessun permesso USB.
+Scarica `TI-Nspire-Python-Link-macos.7z`, estrailo (con un'app che apre i file `.7z`, oppure con 7-Zip: `brew install sevenzip`, poi `7zz x TI-Nspire-Python-Link-macos.7z`) e sposta **TI-Nspire Python Link.app** in Applicazioni. Funziona sui Mac Intel (macOS 10.14 o successivo) e su Apple Silicon (macOS 11 o successivo) e include tutto, anche ffmpeg. Non serve configurare nessun permesso USB.
 
 L'app non è firmata con un certificato Apple Developer (ha solo una firma locale e non è notarizzata), quindi la prima volta macOS la blocca. Per aprirla comunque, fai una di queste cose:
 - clicca sull'app tenendo premuto Ctrl, scegli **Apri** e conferma;
@@ -72,7 +72,7 @@ Se registri con il microfono, la prima volta macOS chiede il permesso.
 
 ### 3. Windows: app
 
-Scarica `TI-Nspire-Python-Link-windows-x86_64.zip`, estrailo e avvia `TI-Nspire-Python-Link.exe` nella cartella `TI-Nspire-Python-Link`. Tieni la cartella intera: il programma ha bisogno della cartella `_internal` accanto a sé. Funziona su Windows 10 e 11 a 64 bit e include tutto, anche ffmpeg.
+Scarica `TI-Nspire-Python-Link-windows-x86_64.7z`, estrailo (con [7-Zip](https://www.7-zip.org), oppure con Esplora file nelle versioni recenti di Windows 11) e avvia `TI-Nspire-Python-Link.exe` nella cartella `TI-Nspire-Python-Link`. Tieni la cartella intera: il programma ha bisogno della cartella `_internal` accanto a sé. Funziona su Windows 10 e 11 a 64 bit e include tutto, anche ffmpeg.
 
 L'app non è firmata, quindi la prima volta Windows SmartScreen può mostrare un avviso: scegli **Ulteriori informazioni** e poi **Esegui comunque**.
 
@@ -88,7 +88,7 @@ L'app per Windows è la più recente delle tre: se qualcosa non funziona, apri u
 
 ### 4. Qualsiasi sistema con Python (Windows, macOS, Linux)
 
-Avvia il programma dal codice sorgente con Python, seguendo la guida qui sotto (**Requisiti**, **Installazione**, **Avvio dell'applicazione**). Il modo più semplice per ottenere il programma è `TI-Nspire-Python-Link-python.zip` nella pagina delle Release: contiene solo i sorgenti, gli script di avvio, la regola udev e un README semplificato.
+Avvia il programma dal codice sorgente con Python, seguendo la guida qui sotto (**Requisiti**, **Installazione**, **Avvio dell'applicazione**). Il modo più semplice per ottenere il programma è `TI-Nspire-Python-Link-python.7z` nella pagina delle Release (estrailo con 7-Zip): contiene solo i sorgenti, gli script di avvio, la regola udev e un README semplificato.
 
 ---
 
@@ -273,7 +273,7 @@ Le app già pronte si creano con un solo script, che capisce da solo se è esegu
 
 Tutto ciò che lo script scarica viene controllato con un hash SHA-256 scritto negli script, e i pacchetti Python vengono installati con `--require-hashes`: un file diverso da quello atteso viene rifiutato. I risultati finiscono in `dist/`; i file intermedi vanno in `build/` e vengono riutilizzati dalle build successive. Nessuna delle due cartelle è nel repository Git. L'accesso a internet serve solo alla prima build.
 
-Su tutti i sistemi lo script crea sempre anche `dist/TI-Nspire-Python-Link-python.zip`: solo il programma (sorgenti, script di avvio, regola udev, un README semplificato e la guida alle librerie offline, in inglese e italiano), da usare con Python e un ambiente virtuale. Non è legato a un sistema operativo; le librerie offline non sono incluse, perché dipendono dal sistema operativo e dalla versione di Python.
+Su tutti i sistemi lo script crea sempre anche `dist/TI-Nspire-Python-Link-python.7z`: solo il programma (sorgenti, script di avvio, regola udev, un README semplificato e la guida alle librerie offline, in inglese e italiano), da usare con Python e un ambiente virtuale. Non è legato a un sistema operativo; le librerie offline non sono incluse, perché dipendono dal sistema operativo e dalla versione di Python.
 
 ### macOS
 
@@ -283,7 +283,7 @@ Va creata su un Mac, da un clone del repository (il numero di versione viene pre
 
 Tutto il resto lo scarica lo script: l'installer di Python 3.11 da python.org, i sorgenti di FFmpeg, libusb e tkdnd e i pacchetti Python. Li compila per Intel e Apple Silicon e li unisce in un'unica app. Ottieni:
 - `dist/TI-Nspire Python Link.app`: l'applicazione
-- `dist/TI-Nspire Python Link.zip`: la stessa app compressa, il file da caricare sulla pagina delle Release
+- `dist/TI-Nspire Python Link.7z`: la stessa app compressa, il file da caricare sulla pagina delle Release
 
 ### Linux
 
@@ -298,11 +298,11 @@ sudo apt-get install docker.io
 sudo usermod -aG docker $USER      # poi esci e rientra nella sessione
 ```
 La prima build scarica le immagini dei container (circa 1 GB ciascuna) e compila un FFmpeg ridotto con solo ciò che serve al registratore; le build successive lo riutilizzano (`build/linux-standard/ffmpeg/`, `build/linux-old_distros/ffmpeg/` e `build/linux-manylinux2014/ffmpeg/`). La build manylinux2014 compila una volta anche un CPython condiviso, conservato in `build/linux-manylinux2014/python/`. In `dist/` ottieni una cartella per variante, contenente solo l'archivio e l'AppImage (l'applicazione già estratta resta in `build/`):
-- `linux-standard/TI-Nspire-Python-Link-linux-x86_64.tar.gz`
+- `linux-standard/TI-Nspire-Python-Link-linux-x86_64.7z`
 - `linux-standard/TI-Nspire-Python-Link-linux-x86_64.AppImage`
-- `linux-old_distros/TI-Nspire-Python-Link-linux-x86_64-old_distros.tar.gz`
+- `linux-old_distros/TI-Nspire-Python-Link-linux-x86_64-old_distros.7z`
 - `linux-old_distros/TI-Nspire-Python-Link-linux-x86_64-old_distros.AppImage`
-- `linux-manylinux2014/TI-Nspire-Python-Link-linux-x86_64-manylinux2014.tar.gz`
+- `linux-manylinux2014/TI-Nspire-Python-Link-linux-x86_64-manylinux2014.7z`
 - `linux-manylinux2014/TI-Nspire-Python-Link-linux-x86_64-manylinux2014.AppImage`
 
 **In cosa consiste `old_distros`.** È la stessa applicazione, ma PyInstaller gira dentro Debian 10 invece che Debian 11. Poiché PyInstaller include nel bundle le librerie non di sistema trovate sul sistema di build, il pacchetto richiede glibc 2.28 invece di 2.30 e si porta dietro librerie più vecchie: PulseAudio 12.2, systemd 241, Tcl/Tk 8.6.9 e un FFmpeg compilato contro Debian 10. È proprio questo che gli permette di partire sulle distribuzioni più vecchie. Funziona anche su quelle moderne (la glibc è retrocompatibile), ma lì è preferibile la standard, che contiene librerie più recenti e meno vulnerabilità note. La base Debian 10 è a fine vita e non riceve aggiornamenti di sicurezza: considera quindi `old_distros` una build di compatibilità, non quella predefinita. Lo script dell'AppImage si adatta al `mksquashfs` più vecchio (zstd se disponibile, altrimenti gzip, che anche il runtime AppImage sa leggere; niente `-quiet` se non supportato). FUSE e la regola udev funzionano allo stesso modo.
@@ -342,7 +342,7 @@ ti-nspire-python-link/
 │   ├── linux.spec                File PyInstaller della build per Linux
 │   ├── windows/                  Build per Windows (MSYS2: libusb, FFmpeg)
 │   ├── windows.spec              File PyInstaller della build per Windows
-│   └── python/                   Pacchetto Python (zip) per l'esecuzione dai sorgenti, con i suoi README
+│   └── python/                   Pacchetto Python (7z) per l'esecuzione dai sorgenti, con i suoi README
 ├── .github/workflows/build.yml   Crea tutte le app in GitHub Actions, le pubblica con i tag
 ├── offline/
 │   ├── README-OFFLINE.md         Guida in inglese

@@ -1,24 +1,24 @@
 #!/usr/bin/env python3
-"""Create dist/TI-Nspire-Python-Link-python.zip.
+"""Create dist/TI-Nspire-Python-Link-python.7z.
 
 The archive holds only what is needed to run the program from source with a
 virtual environment (launch.sh / launch-offline-libraries.sh), plus the two
 simplified READMEs. It is not tied to an operating system. Standard library
-only.
+only; the archive is written by 7-Zip (Ultra compression): the SEVENZIP
+variable names its program, otherwise script/7zip.sh provides it.
 """
+import os
+import shutil
+import subprocess
 import sys
-import time
-import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 TOP = "TI-Nspire-Python-Link"
-OUT = ROOT / "dist" / "TI-Nspire-Python-Link-python.zip"
+OUT = ROOT / "dist" / "TI-Nspire-Python-Link-python.7z"
+STAGE = ROOT / "build" / "python"
 
 EXECUTABLE = {"launch.sh", "launch-offline-libraries.sh"}
-FILE_MODE = 0o100644 << 16
-EXEC_MODE = 0o100755 << 16
-DIR_MODE = (0o40755 << 16) | 0x10
 
 
 def collect():
@@ -51,36 +51,35 @@ def collect():
     return files, dirs
 
 
-def date_time(path):
-    t = time.localtime(path.stat().st_mtime)[:6]
-    return t if t[0] >= 1980 else (1980, 1, 1, 0, 0, 0)
+def sevenzip():
+    program = os.environ.get("SEVENZIP")
+    if program:
+        return program
+    result = subprocess.run(["bash", str(ROOT / "script" / "7zip.sh")],
+                            check=True, stdout=subprocess.PIPE, text=True)
+    return result.stdout.strip()
 
 
 def main():
     files, dirs = collect()
+    # The package is assembled in build/python first: 7-Zip stores the files
+    # with their permissions (the launch scripts stay executable).
+    top = STAGE / TOP
+    shutil.rmtree(STAGE, ignore_errors=True)
+    for rel in sorted(dirs):
+        (top / rel).mkdir(parents=True, exist_ok=True)
+    top.mkdir(parents=True, exist_ok=True)
+    for rel, src in files.items():
+        dest = top / rel
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(src, dest)
+        os.chmod(dest, 0o755 if rel in EXECUTABLE else 0o644)
+
     OUT.parent.mkdir(parents=True, exist_ok=True)
     if OUT.exists():
         OUT.unlink()
-
-    entries = [(d + "/", None) for d in dirs] + list(files.items())
-    entries.sort(key=lambda e: e[0])
-    with zipfile.ZipFile(OUT, "w", zipfile.ZIP_DEFLATED) as zf:
-        zi = zipfile.ZipInfo(TOP + "/", (1980, 1, 1, 0, 0, 0))
-        zi.create_system = 3
-        zi.external_attr = DIR_MODE
-        zf.writestr(zi, b"")
-        for rel, src in entries:
-            if src is None:
-                zi = zipfile.ZipInfo(f"{TOP}/{rel}", (1980, 1, 1, 0, 0, 0))
-                zi.external_attr = DIR_MODE
-                zi.create_system = 3
-                zf.writestr(zi, b"")
-                continue
-            zi = zipfile.ZipInfo(f"{TOP}/{rel}", date_time(src))
-            zi.create_system = 3
-            zi.compress_type = zipfile.ZIP_DEFLATED
-            zi.external_attr = EXEC_MODE if rel in EXECUTABLE else FILE_MODE
-            zf.writestr(zi, src.read_bytes())
+    subprocess.run([sevenzip(), "a", "-t7z", "-mx=9", "-bd", str(OUT), TOP],
+                   cwd=STAGE, check=True, stdout=subprocess.DEVNULL)
     print(OUT)
 
 

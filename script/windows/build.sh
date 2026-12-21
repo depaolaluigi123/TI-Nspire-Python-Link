@@ -38,6 +38,8 @@ echo "$version" > "$app/VERSION"
 # Only the archive goes in dist/: the unpacked application stays in build/.
 rm -rf "$out_dir"
 mkdir -p "$out_dir"
-archive="$out_dir/$name-windows-x86_64.zip"
-"$venv_python" -m zipfile -c "$archive" "$app"
-echo "dist/windows/$name-windows-x86_64.zip"
+# 7-Zip with Ultra compression: much smaller than a .zip.
+sevenzip="$(bash script/7zip.sh)"
+archive="$out_dir/$name-windows-x86_64.7z"
+(cd "$work/dist" && "$sevenzip" a -t7z -mx=9 -bd "$(cygpath -w "$archive")" "$name" >/dev/null)
+echo "dist/windows/$name-windows-x86_64.7z"

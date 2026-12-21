@@ -116,18 +116,18 @@ jobs:
         run: |
           bash script/build.sh
           # Release assets cannot contain spaces.
-          mv "dist/TI-Nspire Python Link.zip" dist/TI-Nspire-Python-Link-macos.zip
+          mv "dist/TI-Nspire Python Link.7z" dist/TI-Nspire-Python-Link-macos.7z
 
       - uses: actions/upload-artifact@v7
         with:
           name: macos
-          path: dist/TI-Nspire-Python-Link-macos.zip
+          path: dist/TI-Nspire-Python-Link-macos.7z
           if-no-files-found: error
 
       - uses: actions/upload-artifact@v7
         with:
           name: python
-          path: dist/TI-Nspire-Python-Link-python.zip
+          path: dist/TI-Nspire-Python-Link-python.7z
           if-no-files-found: error
 
   windows:

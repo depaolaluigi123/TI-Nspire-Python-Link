@@ -57,7 +57,9 @@ arch="$(uname -m)"
 # AppImage: the unpacked application stays in build/.
 rm -rf "$out_dir"
 mkdir -p "$out_dir"
-tar -czf "$out_dir/$name-linux-$arch$suffix.tar.gz" -C "$work/dist" "$name"
+# 7-Zip with Ultra compression: much smaller than a .tar.gz.
+sevenzip="$(bash /src/script/7zip.sh)"
+(cd "$work/dist" && "$sevenzip" a -t7z -mx=9 -snl -bd "$out_dir/$name-linux-$arch$suffix.7z" "$name" >/dev/null)
 bash "$scripts/appimage.sh" "$app" "$out_dir/$name-linux-$arch$suffix.AppImage" "$work"
-echo "dist/linux-$profile/$name-linux-$arch$suffix.tar.gz"
+echo "dist/linux-$profile/$name-linux-$arch$suffix.7z"
 echo "dist/linux-$profile/$name-linux-$arch$suffix.AppImage"
