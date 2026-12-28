@@ -2,8 +2,8 @@
 """Create dist/TI-Nspire-Python-Link-python.7z.
 
 The archive holds only what is needed to run the program from source with a
-virtual environment (launch.sh / launch-offline-libraries.sh), plus the two
-simplified READMEs. It is not tied to an operating system. Standard library
+virtual environment (launch.sh / launch-offline-libraries.sh), plus the bilingual
+simplified README. It is not tied to an operating system. Standard library
 only; the archive is written by 7-Zip (Ultra compression): the SEVENZIP
 variable names its program, otherwise script/7zip.sh provides it.
 """
@@ -34,9 +34,7 @@ def collect():
     files["69-ti-nspire-python-link.rules"] = (
         ROOT / "script" / "linux" / "69-ti-nspire-python-link.rules")
     files["README.md"] = ROOT / "script" / "python" / "README.md"
-    files["README-it.md"] = ROOT / "script" / "python" / "README-it.md"
-    for name in ("README-OFFLINE.md", "README-OFFLINE-it.md"):
-        files[f"offline/{name}"] = ROOT / "offline" / name
+    files["offline/README-OFFLINE.md"] = ROOT / "offline" / "README-OFFLINE.md"
 
     missing = [str(p) for p in files.values() if not p.is_file()]
     if missing:
